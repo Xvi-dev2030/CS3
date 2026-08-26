@@ -1,0 +1,71 @@
+# zodiacSectionLN.py
+#
+# Purpose : Ask the user for a birth year and display their
+#           Chinese Zodiac Sign. Lets the user check multiple
+#           birth years without restarting the program.
+#
+# Requirements covered:
+#   a. Ask the user to enter a year of birth (baseline year 1900).
+#   b. Validate that the year is not earlier than 1900.
+#   c. If invalid, display a message and stop the program.
+#   d. Otherwise, determine the Chinese zodiac sign (cycle repeats
+#      every 12 years starting from 1900).
+#   e. Only the year of birth is considered.
+
+BASELINE_YEAR = 1900
+
+zodiacSigns = [
+    "Rat (鼠 / Shu)",
+    "Ox (牛 / Niu)",
+    "Tiger (虎 / Hu)",
+    "Rabbit (兔 / Tu)",
+    "Dragon (龙 / Long)",
+    "Snake (蛇 / She)",
+    "Horse (马 / Ma)",
+    "Goat (羊 / Yang)",
+    "Monkey (猴 / Hou)",
+    "Rooster (鸡 / Ji)",
+    "Dog (狗 / Gou)",
+    "Pig (猪 / Zhu)"
+]
+
+
+def getZodiacSign(birthYear):
+    
+    yearsSinceBaseline = birthYear - BASELINE_YEAR
+    zodiacIndex = yearsSinceBaseline % 12
+    return zodiacSigns[zodiacIndex]
+
+
+def main():
+    
+    while True:
+        try:
+            birthYear = int(input("Enter your birth year: "))
+        except ValueError:
+            print("\nInvalid input. Please enter a whole number year (e.g. 2000).")
+
+        print()  
+
+        
+        if birthYear < BASELINE_YEAR:
+            print("Invalid Year, it should not be earlier than 1900")
+        
+
+       
+        zodiacSign = getZodiacSign(birthYear)
+        if birthYear >= 1900:
+            print("Your Chinese Zodiac Sign is :", zodiacSign)
+
+       
+        print()
+        again = input("Would you like to check another birth year? (yes/no): ")
+        print()
+
+        if again.strip().lower() != "yes":
+            print("Goodbye!")
+            break
+
+
+if __name__ == "__main__":
+    main()
